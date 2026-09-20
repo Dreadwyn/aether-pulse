@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f7f4ee;
+  --fg: #0e0e16;
+  --muted: #5c5868;
+  --surface: rgba(255, 255, 255, 0.62);
+  --border: rgba(14, 14, 22, 0.1);
+  --glow-a: rgba(139, 108, 255, 0.28);
+  --glow-b: rgba(62, 224, 200, 0.2);
+}
+
+.dark {
+  --bg: #07070b;
+  --fg: #f4f1ea;
+  --muted: #a8a3b5;
+  --surface: rgba(22, 22, 34, 0.62);
+  --border: rgba(244, 241, 234, 0.1);
+  --glow-a: rgba(139, 108, 255, 0.4);
+  --glow-b: rgba(62, 224, 200, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-feature-settings: "ss01" on, "cv11" on;
+}
+
+::selection {
+  background: rgba(139, 108, 255, 0.35);
+  color: inherit;
+}
+
+/* Сетка как тонкий «шум» премиум-фона */
+.bg-noise-grid {
+  background-image: var(--tw-gradient-stops),
+    radial-gradient(circle at 1px 1px, rgba(139, 108, 255, 0.16) 1px, transparent 0);
+  background-size: auto, 28px 28px;
+}
+
+/* Переливающаяся рамка карточек */
+.border-shimmer {
+  position: relative;
+}
+
+.border-shimmer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    rgba(139, 108, 255, 0.15),
+    rgba(62, 224, 200, 0.55),
+    rgba(255, 138, 91, 0.35),
+    rgba(139, 108, 255, 0.15)
+  );
+  background-size: 220% 220%;
+  animation: shimmer 5s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.45;
+  transition: opacity 0.35s ease;
+}
+
+.border-shimmer:hover::before {
+  opacity: 1;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass {
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+  }
+}
