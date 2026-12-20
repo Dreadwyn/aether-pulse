@@ -1,94 +1,62 @@
 "use client";
 
-import { motion } from "framer-motion";
+const BARS = [36, 48, 42, 61, 58, 74, 68, 82, 79, 88, 84, 92];
 
-/**
- * Фирменная визуализация: орбитальный пульс вместо стокового дашборда.
- * Чисто CSS/SVG — покупателю не нужны картинки.
- */
+const EVENTS = [
+  { label: "Активация · когорта D1", detail: "−11% → гипотеза готова", status: "bg-ember" },
+  { label: "Биллинг · очередь webhook", detail: "Linear · назначено команде", status: "bg-aurora" },
+  { label: "Поток prod-eu-central", detail: "99.4% успешных прогонов", status: "bg-pulse" },
+];
+
 export function PulseOrb() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-lg">
-      <div className="absolute inset-8 rounded-full bg-aurora/25 blur-3xl" />
-      <div className="absolute inset-16 rounded-full bg-pulse/20 blur-3xl" />
-
-      <div className="absolute inset-0 animate-float">
-        {[0, 1, 2].map((i) => (
-          <span
-            key={i}
-            className="absolute inset-[12%] rounded-full border border-aurora/25"
-            style={{
-              animation: "pulse-ring 3.4s ease-out infinite",
-              animationDelay: `${i * 1.1}s`,
-            }}
-          />
-        ))}
-
-        <svg viewBox="0 0 400 400" className="relative h-full w-full">
-          <defs>
-            <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#8B6CFF" />
-              <stop offset="50%" stopColor="#3EE0C8" />
-              <stop offset="100%" stopColor="#FF8A5B" />
-            </linearGradient>
-          </defs>
-          <circle
-            cx="200"
-            cy="200"
-            r="118"
-            fill="none"
-            stroke="url(#orbit)"
-            strokeWidth="1.2"
-            opacity="0.7"
-          />
-          <circle
-            cx="200"
-            cy="200"
-            r="78"
-            fill="none"
-            stroke="currentColor"
-            strokeOpacity="0.15"
-          />
-          <motion.circle
-            cx="200"
-            cy="82"
-            r="7"
-            fill="#3EE0C8"
-            animate={{ rotate: 360 }}
-            style={{ originX: "200px", originY: "200px" }}
-            transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
-          />
-          <motion.g
-            animate={{ rotate: -360 }}
-            style={{ originX: "200px", originY: "200px" }}
-            transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-          >
-            <circle cx="318" cy="200" r="5" fill="#8B6CFF" />
-            <circle cx="82" cy="200" r="4" fill="#FF8A5B" />
-          </motion.g>
-          <circle cx="200" cy="200" r="36" fill="#0E0E16" />
-          <circle cx="200" cy="200" r="18" fill="#3EE0C8" className="opacity-90" />
-        </svg>
+    <div className="mx-auto w-full max-w-lg min-w-0 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] shadow-glass overflow-hidden">
+      <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3 text-xs text-[var(--muted)]">
+        <span className="font-mono">workspace / prod</span>
+        <span className="inline-flex items-center gap-1.5 font-mono">
+          <span className="h-2 w-2 rounded-full bg-pulse" />
+          online
+        </span>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4 }}
-        className="absolute left-0 top-[18%] max-w-[150px] rounded-2xl glass px-3 py-2 text-xs shadow-glass"
-      >
-        <p className="text-[var(--muted)]">Удар · активация</p>
-        <p className="font-medium">−11% D1 · гипотеза готова</p>
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.7 }}
-        className="absolute bottom-[16%] right-0 max-w-[160px] rounded-2xl glass px-3 py-2 text-xs shadow-glass"
-      >
-        <p className="text-[var(--muted)]">Орбита · биллинг</p>
-        <p className="font-medium">Задача → Linear · Maya K.</p>
-      </motion.div>
+      <div className="grid grid-cols-3 border-b border-[var(--border)]">
+        <div className="border-r border-[var(--border)] p-4">
+          <div className="text-xs text-[var(--muted)]">Прогоны</div>
+          <div className="mt-1 font-mono text-lg font-medium tabular-nums">18 420</div>
+        </div>
+        <div className="border-r border-[var(--border)] p-4">
+          <div className="text-xs text-[var(--muted)]">Латентность</div>
+          <div className="mt-1 font-mono text-lg font-medium tabular-nums">142 ms</div>
+        </div>
+        <div className="p-4">
+          <div className="text-xs text-[var(--muted)]">Успешно</div>
+          <div className="mt-1 font-mono text-lg font-medium tabular-nums">99.4%</div>
+        </div>
+      </div>
+
+      <div className="border-b border-[var(--border)] px-5 py-5">
+        <div className="flex h-28 items-end gap-1.5">
+          {BARS.map((h, i) => (
+            <div
+              key={i}
+              className={`flex-1 rounded-t-sm ${i === BARS.length - 1 ? "bg-aurora" : "bg-ink-700/20 dark:bg-white/10"}`}
+              style={{ height: `${h}%` }}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="divide-y divide-[var(--border)]">
+        {EVENTS.map((ev) => (
+          <div key={ev.label} className="flex items-center justify-between gap-3 px-5 py-3 text-xs">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${ev.status}`} />
+              <span className="truncate font-medium">{ev.label}</span>
+            </div>
+            <span className="shrink-0 font-mono text-[var(--muted)]">{ev.detail}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

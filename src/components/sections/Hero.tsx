@@ -14,10 +14,8 @@ export function Hero() {
       id="top"
       className="relative overflow-hidden px-4 pb-16 pt-10 md:px-6 md:pb-24 md:pt-16"
     >
-      <div className="pointer-events-none absolute inset-0 bg-hero-aurora" />
-      <div className="pointer-events-none absolute inset-0 bg-grid-fade bg-[size:28px_28px] opacity-40" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] min-w-0">
         <div>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -61,7 +59,7 @@ export function Hero() {
               {hero.secondaryCta}
             </Button>
           </motion.div>
-          <p className="mt-6 text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
+          <p className="mt-6 text-xs text-[var(--muted)]">
             {hero.trustLine}
           </p>
         </div>
@@ -83,7 +81,7 @@ export function Hero() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.08 }}
-            className="rounded-3xl glass px-5 py-5"
+            className="rounded-xl glass px-5 py-5 min-w-0"
           >
             <dt className="font-display text-3xl text-aurora dark:text-pulse">
               {stat.value}
