@@ -42,7 +42,6 @@ body {
   background-size: 28px 28px;
 }
 
-/* Calm hairline highlight instead of rainbow shimmer */
 .border-shimmer {
   position: relative;
   border: 1px solid var(--border);

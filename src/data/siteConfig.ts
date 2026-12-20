@@ -1,6 +1,6 @@
 /**
- * Единый источник текстов, ссылок, цен и SEO.
- * Покупатель шаблона меняет продукт здесь — компоненты сами подтянут данные.
+ * Single source of truth for copy, links, pricing, and SEO metadata.
+ * Customize your product here — all sections pull from this file.
  */
 
 export type NavItem = {
@@ -48,23 +48,22 @@ export const siteConfig = {
   brand: {
     name: "Aether Pulse",
     short: "Pulse",
-    /** Короткий слоган в шапке и футере */
     mark: "AP",
   },
 
   seo: {
-    title: "Aether Pulse — AI-аналитика и оркестрация задач в одном пульсе",
+    title: "Aether Pulse — AI Analytics & Task Orchestration",
     description:
-      "Aether Pulse соединяет продуктовую аналитику, сигналы команды и ИИ-оркестрацию задач. Видите, что происходит, и сразу назначаете работу — без переключения между пятью инструментами.",
+      "Aether Pulse connects product analytics, support signals, and task orchestration in one quiet workflow. Spot drops early and route work to the right owner automatically.",
     url: "https://dreadwyn.github.io/aether-pulse",
     ogImage: "/og.png",
-    locale: "ru_RU",
+    locale: "en_US",
     keywords: [
       "AI analytics",
       "task orchestration",
       "product intelligence",
-      "SaaS",
-      "Aether Pulse",
+      "SaaS landing template",
+      "Next.js template",
     ],
   },
 
@@ -79,32 +78,33 @@ export const siteConfig = {
     demo: "#cta",
     twitter: "https://x.com",
     linkedin: "https://linkedin.com",
-    github: "https://github.com",
+    github: "https://github.com/Dreadwyn/aether-pulse",
     privacy: "#faq",
     terms: "#faq",
     status: "#faq",
   },
 
   nav: [
-    { label: "Возможности", href: "#features" },
-    { label: "Как работает", href: "#how" },
-    { label: "Тарифы", href: "#pricing" },
-    { label: "Отзывы", href: "#stories" },
+    { label: "Features", href: "#features" },
+    { label: "How it works", href: "#how" },
+    { label: "Pricing", href: "#pricing" },
+    { label: "Stories", href: "#stories" },
     { label: "FAQ", href: "#faq" },
   ] satisfies NavItem[],
 
   hero: {
-    eyebrow: "Новый слой операционной системы продукта",
-    title: "Пульс продукта.\nЗадачи появляются сами.",
+    eyebrow: "Product operations layer",
+    title: "Product pulse.
+Tasks route themselves.",
     subtitle:
-      "Aether Pulse слушает метрики, тикеты и чаты — и собирает из них живую карту приоритетов. ИИ не пишет отчёты в стол: он ставит работу тем, кто должен её закрыть.",
-    primaryCta: "Запустить пульс",
-    secondaryCta: "Смотреть 90 секунд",
-    trustLine: "Команды, которые устали клеить Amplitude, Linear и Slack вручную",
+      "Aether Pulse listens to metrics, support tickets, and team threads — turning raw anomalies into prioritized work with an owner and a clear hypothesis.",
+    primaryCta: "Start free trial",
+    secondaryCta: "Watch 90s overview",
+    trustLine: "Built for teams tired of gluing Amplitude, Linear, and Slack by hand",
     stats: [
-      { value: "41%", label: "быстрее закрывают цикл от сигнала до задачи" },
-      { value: "12k", label: "событий в минуту без потери контекста" },
-      { value: "3.2×", label: "плотнее использование аналитики продактами" },
+      { value: "41%", label: "faster cycle from signal to closed ticket (sample)" },
+      { value: "12k", label: "events per minute without losing context (sample)" },
+      { value: "3.2x", label: "higher weekly analytics adoption (sample)" },
     ],
   },
 
@@ -118,240 +118,240 @@ export const siteConfig = {
   ],
 
   features: {
-    eyebrow: "Возможности",
-    title: "Не дашборд. Нервная система продукта.",
+    eyebrow: "Features",
+    title: "Not another dashboard. An action queue.",
     subtitle:
-      "Большинство SaaS показывают графики. Pulse превращает графики в очередь осмысленных действий — с владельцем, сроком и гипотезой.",
+      "Most analytics tools stop at charts. Pulse turns meaningful shifts into scoped tasks with an owner, SLA, and draft hypothesis.",
     items: [
       {
         icon: "signal",
-        title: "Сигнальный слой",
+        title: "Signal layer",
         description:
-          "Метрики, воронки и аномалии сжимаются в «удары пульса»: короткое событие с причиной, а не полотно из 40 графиков.",
+          "Metrics, funnels, and anomalies compress into short pulse events with likely causes instead of forty noisy charts.",
       },
       {
         icon: "orbit",
-        title: "Орбита задач",
+        title: "Task orchestration",
         description:
-          "Каждый сигнал может породить задачу, эпик или эксперимент. ИИ предлагает владельца по зоне ответственности.",
+          "Every confirmed signal can open a ticket, epic, or experiment — routed to the owner responsible for that surface.",
       },
       {
         icon: "spark",
-        title: "Гипотезы на автопилоте",
+        title: "Draft hypotheses",
         description:
-          "Pulse пишет черновик гипотезы: что сломалось, кого задело, какой рычаг проверить. Вы правите, а не начинаете с нуля.",
+          "Pulse drafts what changed, who is impacted, and which lever to test first so teams edit instead of starting blank.",
       },
       {
         icon: "layers",
-        title: "Контекст без вкладок",
+        title: "Unified context",
         description:
-          "Снимок воронки, тред в Slack и задача живут в одной карточке. Переключаться между Amplitude и Linear больше не нужно.",
+          "Keep the funnel snapshot, discussion thread, and Linear ticket in one card without tab-switching across tools.",
       },
       {
         icon: "flow",
-        title: "Ритм команды",
+        title: "Weekly brief",
         description:
-          "Еженедельный Pulse Brief: что ускорилось, что застыло, какие обещания сорвутся, если ничего не трогать.",
+          "A concise digest highlighting what accelerated, what stalled, and which SLAs are trending at risk.",
       },
       {
         icon: "shield",
-        title: "Контроль и границы",
+        title: "Scoped permissions",
         description:
-          "SSO, роли, аудит действий ИИ. Модель видит только те источники, которые вы явно подключили.",
+          "SSO, role-based access, and audit logs. Models only read the sources you explicitly connect.",
       },
     ] satisfies FeatureItem[],
   },
 
   how: {
-    eyebrow: "Как это устроено",
-    title: "Три такта. Потом продукт дышит сам.",
+    eyebrow: "How it works",
+    title: "Three steps from raw signal to shipped fix.",
     subtitle:
-      "Внедрение занимает дни, не квартал. Pulse не заменяет ваш стек — он становится тонкой плёнкой поверх него.",
+      "Connect your existing stack in an afternoon. Pulse sits cleanly on top without replacing your analytics database.",
     steps: [
       {
         step: "01",
-        title: "Подключите источники",
+        title: "Connect sources",
         description:
-          "Аналитика, трекер задач, репозиторий и чат. Pulse читает события, не копирует ваши базы целиком.",
+          "Link analytics, your issue tracker, repository, and team chat. Pulse reads events without duplicating raw databases.",
       },
       {
         step: "02",
-        title: "Задайте зоны пульса",
+        title: "Define pulse zones",
         description:
-          "Рост, активация, биллинг, надёжность. Каждая зона знает владельца, SLA и «норму» здорового ритма.",
+          "Map growth, activation, billing, and reliability. Each zone stores an owner, SLA target, and baseline range.",
       },
       {
         step: "03",
-        title: "Работайте по ударам",
+        title: "Work the queue",
         description:
-          "Вместо утреннего дашборда — лента пульса. Подтвердили гипотезу — задача уже в очереди нужного человека.",
+          "Review a calm daily pulse feed instead of morning dashboards. Approve a hypothesis and the ticket lands directly in sprint.",
       },
     ] satisfies StepItem[],
   },
 
   pricing: {
-    eyebrow: "Тарифы",
-    title: "Платите за ритм, не за сиденья впустую.",
+    eyebrow: "Pricing",
+    title: "Pay for workflow volume, not idle seats.",
     subtitle:
-      "Годовой план экономит два месяца. Все тарифы включают сигнальный слой; выше — глубже оркестрация и права.",
-    monthlyLabel: "Месяц",
-    yearlyLabel: "Год",
+      "Annual billing saves two months. Every tier includes the signal layer; higher plans unlock orchestration and governance.",
+    monthlyLabel: "Monthly",
+    yearlyLabel: "Yearly",
     yearlyHint: "−17%",
-    yearlyNote: "При оплате за год — 10 месяцев по цене 12.",
+    yearlyNote: "Annual billing equals 10 months priced across 12.",
     plans: [
       {
         id: "signal",
         name: "Signal",
-        blurb: "Для небольшой продуктовой ячейки, которой нужен живой пульс метрик.",
+        blurb: "For small product squads that want live anomaly alerts.",
         monthly: 49,
         yearly: 41,
-        cta: "Начать с Signal",
+        cta: "Start with Signal",
         features: [
-          "До 5 рабочих зон",
-          "2 источника данных",
-          "Pulse Brief раз в неделю",
-          "Базовые гипотезы ИИ",
-          "Email-поддержка",
+          "Up to 5 pulse zones",
+          "2 connected data sources",
+          "Weekly Pulse Brief",
+          "Draft hypotheses",
+          "Email support",
         ],
       },
       {
         id: "orbit",
         name: "Orbit",
-        blurb: "Для команд, где аналитика должна сразу становиться работой.",
+        blurb: "For product teams turning insights directly into sprint tickets.",
         monthly: 129,
         yearly: 107,
-        cta: "Выбрать Orbit",
+        cta: "Choose Orbit",
         highlighted: true,
         features: [
-          "Безлимит зон и источников",
-          "Оркестрация задач в Linear / Jira",
-          "Авто-владельцы по карте ответственности",
-          "Аудит действий ИИ",
-          "SSO и приоритетный чат",
-          "Кастомные ритмы (daily / weekly)",
+          "Unlimited zones and sources",
+          "Linear and Jira task orchestration",
+          "Auto-assignment by ownership map",
+          "Audit log for automated actions",
+          "SSO and priority chat",
+          "Custom daily or weekly digests",
         ],
       },
       {
         id: "aether",
         name: "Aether",
-        blurb: "Для организаций с несколькими продуктами и жёстким контуром доступа.",
+        blurb: "For multi-product organizations with strict data boundaries.",
         monthly: 349,
         yearly: 290,
-        cta: "Поговорить с нами",
+        cta: "Contact sales",
         features: [
-          "Мультипродуктовые пространства",
-          "Приватный инференс по запросу",
-          "Слои данных и DPA",
-          "Выделенный успех внедрения",
-          "SLA 99.9%",
-          "Онбординг под ваш стек",
+          "Multi-product workspaces",
+          "Dedicated inference option",
+          "Data residency controls and DPA",
+          "Guided onboarding engineer",
+          "99.9% uptime SLA",
+          "Custom integration support",
         ],
       },
     ] satisfies PlanItem[],
   },
 
   testimonials: {
-    eyebrow: "Голоса",
-    title: "Меньше ритуалов. Больше ударов в цель.",
+    eyebrow: "Sample stories",
+    title: "Replace these placeholder quotes with your real customers.",
     subtitle:
-      "Команды, которые выкинули еженедельный «статус ради статуса» и оставили только то, что двигает метрику.",
+      "Template social proof slots wired directly to siteConfig.ts for quick editing.",
     items: [
       {
         quote:
-          "Раньше аналитик писал постмортем, продакт читал его через два дня, и задача рождалась на третий. Pulse сжимает это в один удар — пока воронка ещё тёплая.",
-        name: "Марина Волк",
+          "Replace this sample testimonial with feedback from an early design partner explaining how quickly their team acts on product anomalies.",
+        name: "Maya Klein",
         role: "Head of Product",
-        company: "Paperfold",
-        initials: "МВ",
+        company: "Paperfold (sample)",
+        initials: "MK",
       },
       {
         quote:
-          "Нам не нужен был ещё один дашборд. Нужен был кто-то, кто не даст росту умереть в Slack. Orbit-тариф окупился на первом месяце удержания.",
+          "Use this slot to highlight measurable time saved between detecting a conversion drop and assigning the follow-up task.",
         name: "Jonas Hale",
         role: "Founder",
-        company: "Kite & Co",
+        company: "Kite & Co (sample)",
         initials: "JH",
       },
       {
         quote:
-          "ИИ здесь не болтает. Он предлагает владельца и черновик гипотезы. Мы отклоняем треть — и это нормально. Остальное идёт в спринт без совещания.",
-        name: "Илья Реут",
+          "Keep customer quotes concise and specific about ownership, workflow speed, or reduced dashboard fatigue.",
+        name: "David Chen",
         role: "VP Engineering",
-        company: "Helios Bank",
-        initials: "ИР",
+        company: "Helios Labs (sample)",
+        initials: "DC",
       },
     ] satisfies TestimonialItem[],
   },
 
   faq: {
     eyebrow: "FAQ",
-    title: "Коротко о том, что обычно спрашивают до оплаты.",
+    title: "Common questions before getting started.",
     items: [
       {
-        question: "Это замена Amplitude / Mixpanel?",
+        question: "Does this replace Amplitude or Mixpanel?",
         answer:
-          "Нет. Pulse читает ваши события и делает из них операционный слой. Источник правды по сырым данным остаётся у вас. Мы не просим переезжать на новую аналитику.",
+          "No. Pulse reads events from your existing tools and turns them into an operational queue. Your analytics warehouse stays the source of truth.",
       },
       {
-        question: "Куда уходят задачи?",
+        question: "Where are tasks created?",
         answer:
-          "В Linear, Jira или во внутреннюю очередь Pulse. Можно настроить правило: сигнал уровня «критичный» сразу создаёт тикет с метками зоны.",
+          "Linear, Jira, or the built-in queue. Rules can automatically route critical alerts with zone labels and context attached.",
       },
       {
-        question: "Насколько автономен ИИ?",
+        question: "How autonomous is task creation?",
         answer:
-          "По умолчанию Pulse предлагает, человек подтверждает. На тарифе Orbit можно включить автосоздание задач в песочнице или по узким правилам (например, только падение активации > 8%).",
+          "By default Pulse proposes and a human confirms. Teams can enable narrow automation rules for high-confidence thresholds only.",
       },
       {
-        question: "Где обрабатываются данные?",
+        question: "Where is data processed?",
         answer:
-          "Регион EU по умолчанию. Для Aether доступен выделенный контур. Мы не обучаем публичные модели на ваших событиях.",
+          "EU region by default, with dedicated deployment options on enterprise plans. Customer events are never used to train public models.",
       },
       {
-        question: "Можно ли попробовать без карты?",
+        question: "Is there a free trial?",
         answer:
-          "Да. 14 дней Orbit без привязки карты. Источники отключаются в один клик, данные сигналов можно экспортировать.",
+          "Yes — 14 days on Orbit with no credit card required. Disconnect sources and export signal history anytime.",
       },
       {
-        question: "Как быстро внедрение?",
+        question: "How fast is setup?",
         answer:
-          "Первый полезный пульс — обычно на второй день после подключения аналитики и трекера. Карту зон можно начать с трёх: активация, оплата, надёжность.",
+          "Most teams see their first useful pulse events within 48 hours after connecting analytics and an issue tracker.",
       },
     ] satisfies FaqItem[],
   },
 
   cta: {
-    title: "Дайте продукту пульс, а не ещё один отчёт.",
+    title: "Give your product a pulse, not another report.",
     subtitle:
-      "Поднимите Orbit за 14 дней. Если команда не начнёт закрывать цикл «сигнал → задача» быстрее — просто уйдёте, без театра отмены.",
-    placeholder: "рабочая почта",
-    button: "Получить доступ",
-    note: "Без спама. Письмо с кабинетом и коротким брифом по подключению.",
+      "Test Orbit free for 14 days. Customize every headline, price, and link in a single TypeScript file.",
+    placeholder: "work email",
+    button: "Request access",
+    note: "Demo form only — wire this action to your API or newsletter provider.",
   },
 
   footer: {
-    tagline: "Операционная система ритма продукта.",
+    tagline: "Next.js 14 SaaS landing template.",
     columns: [
       {
-        title: "Продукт",
+        title: "Product",
         links: [
-          { label: "Возможности", href: "#features" },
-          { label: "Как работает", href: "#how" },
-          { label: "Тарифы", href: "#pricing" },
-          { label: "Статус", href: "#faq" },
+          { label: "Features", href: "#features" },
+          { label: "How it works", href: "#how" },
+          { label: "Pricing", href: "#pricing" },
+          { label: "Status", href: "#faq" },
         ],
       },
       {
-        title: "Компания",
+        title: "Company",
         links: [
-          { label: "Отзывы", href: "#stories" },
+          { label: "Stories", href: "#stories" },
           { label: "FAQ", href: "#faq" },
-          { label: "Конфиденциальность", href: "#faq" },
-          { label: "Условия", href: "#faq" },
+          { label: "Privacy", href: "#faq" },
+          { label: "Terms", href: "#faq" },
         ],
       },
     ],
-    copyright: "Aether Pulse · шаблон NB.Dev. Готов к кастомизации под ваш продукт.",
+    copyright: "Aether Pulse · Next.js 14 template by Dreadwyn.",
   },
 } as const;
 

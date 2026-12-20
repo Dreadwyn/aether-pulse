@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Manrope, Unbounded } from "next/font/google";
+import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { siteConfig } from "@/data/siteConfig";
 import "./globals.css";
 
-const display = Unbounded({
-  subsets: ["latin", "cyrillic"],
+const display = Inter({
+  subsets: ["latin"],
   variable: "--font-syne",
   display: "swap",
 });
 
-const sans = Manrope({
-  subsets: ["latin", "cyrillic"],
+const sans = Inter({
+  subsets: ["latin"],
   variable: "--font-figtree",
   display: "swap",
 });
@@ -54,7 +54,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru" className={`dark ${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

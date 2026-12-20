@@ -3,9 +3,9 @@
 const BARS = [36, 48, 42, 61, 58, 74, 68, 82, 79, 88, 84, 92];
 
 const EVENTS = [
-  { label: "Активация · когорта D1", detail: "−11% → гипотеза готова", status: "bg-ember" },
-  { label: "Биллинг · очередь webhook", detail: "Linear · назначено команде", status: "bg-aurora" },
-  { label: "Поток prod-eu-central", detail: "99.4% успешных прогонов", status: "bg-pulse" },
+  { label: "Activation · D1 cohort", detail: "−11% → hypothesis drafted", status: "bg-ember" },
+  { label: "Billing · webhook queue", detail: "Linear · assigned to ops", status: "bg-aurora" },
+  { label: "Stream prod-eu-central", detail: "99.4% runs healthy", status: "bg-pulse" },
 ];
 
 export function PulseOrb() {
@@ -21,15 +21,15 @@ export function PulseOrb() {
 
       <div className="grid grid-cols-3 border-b border-[var(--border)]">
         <div className="border-r border-[var(--border)] p-4">
-          <div className="text-xs text-[var(--muted)]">Прогоны</div>
-          <div className="mt-1 font-mono text-lg font-medium tabular-nums">18 420</div>
+          <div className="text-xs text-[var(--muted)]">Runs</div>
+          <div className="mt-1 font-mono text-lg font-medium tabular-nums">18,420</div>
         </div>
         <div className="border-r border-[var(--border)] p-4">
-          <div className="text-xs text-[var(--muted)]">Латентность</div>
+          <div className="text-xs text-[var(--muted)]">Latency</div>
           <div className="mt-1 font-mono text-lg font-medium tabular-nums">142 ms</div>
         </div>
         <div className="p-4">
-          <div className="text-xs text-[var(--muted)]">Успешно</div>
+          <div className="text-xs text-[var(--muted)]">Success</div>
           <div className="mt-1 font-mono text-lg font-medium tabular-nums">99.4%</div>
         </div>
       </div>

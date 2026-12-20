@@ -1,49 +1,30 @@
-# Aether Pulse
+# Aether Pulse — Next.js 14 SaaS Landing Template
 
-Премиальный коммерческий лендинг SaaS: **AI-аналитика + оркестрация задач**.  
-Стек: Next.js 14 (App Router, TypeScript), Tailwind CSS, Framer Motion, Lucide.
+A calm, unslopped SaaS landing page template built with **Next.js 14 (App Router, TypeScript)**, **Tailwind CSS**, **Framer Motion**, and **Lucide Icons**. Includes static export (`output: "export"`), light/dark theme toggle, and single-file customization via `src/data/siteConfig.ts`.
 
-**Демо:** https://dreadwyn.github.io/aether-pulse/
+**Live demo:** https://dreadwyn.github.io/aether-pulse/
 
-## Быстрый старт
+## Quick Start
 
 ```bash
 npm install
 npm run dev
 ```
 
-Открой http://localhost:3000
-
-Сборка статики:
+Build static export (`out/`):
 
 ```bash
 npm run build
 ```
 
-Артефакт — папка `out/` (готова к любому static hosting).
+## Customization
 
-## Что менять покупателю
-
-Все тексты, цены, SEO и ссылки — в одном файле:
-
-`src/data/siteConfig.ts`
-
-Подробнее: [docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)
-
-## Структура
+Edit all copy, pricing tiers, navigation links, SEO tags, and FAQ items in one file:
 
 ```
-src/app/                 — layout, страница, стили
-src/components/layout/   — Header, Footer
-src/components/sections/ — Hero … CTA
-src/components/ui/       — UI-кит
-src/data/siteConfig.ts   — контент продукта
+src/data/siteConfig.ts
 ```
 
-## Лицензия
+## License
 
-См. [LICENSE](LICENSE) — одна конечная сборка (сайт) на одну покупку. Перепродажа шаблона запрещена.
-
-## Автор
-
-NB.Dev · https://dreadwyn.github.io/Site/
+Single-project commercial license — see `LICENSE`. Resale or redistribution of the template source is not permitted.
